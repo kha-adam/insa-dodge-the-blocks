@@ -1,11 +1,11 @@
 const scoreSpan = document.getElementById("score");
-let score = 0;
+export let score = 0;
 let timer = null;
 
 function resetScore(){
     score = 0;
 }
-function increaseScore(amount){
+function updateScore(amount){
     score += amount;
     if (score < 0){
 	score = 0;
@@ -24,7 +24,7 @@ function startTimer(amount, time){
     }
     resetScore();
     timer = setInterval(() =>{
-	increaseScore(amount);
+	updateScore(amount);
     }, time);
 }
 function endTimer(){

@@ -4,6 +4,11 @@ const err = document.getElementById("merr");
 const gameScreen = document.getElementById("game-screen");
 const overScreen = document.getElementById("game-over");
 const startMenu = document.getElementById("start-menu");
+const finalScore = document.getElementById("final-score");
+const finalPlayer = document.getElementById("final-player");
+
+import { score } from "./score.js";
+
 showStartMenu();
 start.addEventListener("click", () =>{
     let name = username.value;
@@ -40,4 +45,9 @@ function showOverScreen(){
     startMenu.classList.add("hidden");
     gameScreen.classList.add("hidden");
     overScreen.classList.remove("hidden");
+}
+function displayGameOver(username, score){
+    finalPlayer.textContent = username;
+    finalScore.textContent = score;
+    showOverScreen();
 }
