@@ -1,7 +1,10 @@
 const username = document.getElementById("username");
 const start = document.getElementById("start");
 const err = document.getElementById("merr");
-
+const gameScreen = document.getElementById("game-screen");
+const overScreen = document.getElementById("game-over");
+const startMenu = document.getElementById("start-menu");
+showStartMenu();
 start.addEventListener("click", () =>{
     let name = username.value;
     name = name.trim();
@@ -9,7 +12,7 @@ start.addEventListener("click", () =>{
 	err.textContent = "Invalid Username";
 	return;
     }
-    console.log(name);
+    showGameScreen()
 });
 
 function validate_username(username){
@@ -20,4 +23,21 @@ function validate_username(username){
     if (!valid_chars.test(username)) {
 	return false;
     }
+    return true;
+}
+
+function showStartMenu(){
+    startMenu.classList.remove("hidden");
+    gameScreen.classList.add("hidden");
+    overScreen.classList.add("hidden");
+}
+function showGameScreen(){
+    startMenu.classList.add("hidden");
+    gameScreen.classList.remove("hidden");
+    overScreen.classList.add("hidden");
+}
+function showOverScreen(){
+    startMenu.classList.add("hidden");
+    gameScreen.classList.add("hidden");
+    overScreen.classList.remove("hidden");
 }

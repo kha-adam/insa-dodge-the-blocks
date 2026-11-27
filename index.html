@@ -2,12 +2,25 @@
 <html>
 <head>
 <title>Game</title>
-</head>
-<body>
+<link rel="stylesheet" type="text/css" href="css/style.css">
+    <div id="start-menu">
+	<h1>Game</h1>
+	<input placeholder = "Username" id="username">
+	<button id="start">START</button>
+    </div>
+    <div id="game-screen">
+	<h2> Score: <span id="score">0</span></h2>
+	<div id="game-area">
+	</div>
+    </div>
 
-<h1>Game</h1>
-<input placeholder = "Username" id="username">
-<button id="start">START</button>
+    <div id="game-over">
+	<h1>Game Over</h1>
+	<p id="final-score"></p>
+	<button id="replay">Replay</button>
+    </div>
+    <div id="leaderboard">
+    </div>
 
 <p id="merr"></p>
 </body>
