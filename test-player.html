@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Test du joueur</title>
+
+    <style>
+        #game-area {
+            position: relative;
+            width: 400px;
+            height: 400px;
+            background-color: lightgray;
+        }
+
+        .player {
+            position: absolute;
+            background-color: royalblue;
+        }
+    </style>
+</head>
+
+<body>
+    <h1>Test du joueur</h1>
+
+    <div id="game-area"></div>
+
+    <button id="reset-player" type="button">Replacer le joueur</button>
+
+    <script src="js/player.js"></script>
+
+    <script>
+
+    
+     
+    const gameArea = document.getElementById("game-area");
+
+    const player = new Player(100, 200);
+    player.create(gameArea);
+    //player.x = 250;
+        //player.render();
+    function handleKeyDown(event) {
+         if (event.key === "ArrowLeft") {
+            player.move(-10, 0, gameArea);
+        } else if (event.key === "ArrowRight") {
+            player.move(10, 0, gameArea);
+        } else if (event.key === "ArrowUp") {
+            player.move(0, -10, gameArea);
+        } else if (event.key === "ArrowDown") {
+            player.move(0, 10, gameArea);
+        } else {
+            return;
+        }
+        event.preventDefault();
+    }
+    document.addEventListener("keydown", handleKeyDown);
+    function resetPlayer() {
+            player.reset(gameArea);
+        }
+
+        const resetButton = document.getElementById("reset-player");
+        resetButton.addEventListener("click", resetPlayer);
+    
+    
+
+
+    </script>
+</body>
+</html>
