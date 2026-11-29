@@ -71,3 +71,11 @@ Player.prototype.move = function (dx, dy, gameArea) {
 
     this.render();
 };
+
+// Replace le joueur en bas, au centre
+Player.prototype.reset = function (gameArea) {
+    this.x = (gameArea.clientWidth - this.width) / 2;
+    this.y = gameArea.clientHeight - this.height - 10;
+
+    this.render();
+};
