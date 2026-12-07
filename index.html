@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Game</title>
+<link rel="stylesheet" type="text/css" href="css/style.css">
+    <div id="start-menu">
+	<h1>Game</h1>
+	<input placeholder = "Username" id="username">
+	<button id="start">START</button>
+    </div>
+    <div id="game-screen">
+	<h2> Score: <span id="score">0</span></h2>
+	<div id="game-area">
+	</div>
+    </div>
+
+    <div id="game-over">
+	<h1>Game Over</h1>
+	<p> Player: <span id="player"></span></p>
+	<p id="final-score"></p>
+	<button id="replay">Replay</button>
+	<button id="ret-menu">Menu</button>
+    </div>
+    <div id="leaderboard">
+    </div>
+
+<p id="merr"></p>
+</body>
+<script src="./js/ui.js"></script>
+<script src="./js/score.js"></script>
+</html>
