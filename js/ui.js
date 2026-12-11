@@ -6,10 +6,23 @@ const overScreen = document.getElementById("game-over");
 const startMenu = document.getElementById("start-menu");
 const finalScore = document.getElementById("final-score");
 const finalPlayer = document.getElementById("final-player");
-
-import { score } from "./score.js";
+const replayButton = document.getElementById("replay");
+const menuButton = document.getElementById("ret-menu");
 
 showStartMenu();
+replayButton.addEventListener("click", function() {
+    endTimer();
+    resetScore();
+    showGameScreen();
+    resetGame();
+});
+
+menuButton.addEventListener("click", function() {
+    endTimer();
+    resetScore();
+    showStartMenu();
+    resetGame();
+});
 start.addEventListener("click", () =>{
     let name = username.value;
     name = name.trim();
@@ -17,7 +30,7 @@ start.addEventListener("click", () =>{
 	err.textContent = "Invalid Username";
 	return;
     }
-    showGameScreen()
+    showGameScreen();
 });
 
 function validate_username(username){
