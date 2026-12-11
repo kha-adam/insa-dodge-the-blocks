@@ -1,6 +1,7 @@
 
 // Constructeur du joueur
-function Player(x, y) {
+class Player {
+    constructor(x, y) {
     this.x = x;
     this.y = y;
 
@@ -8,7 +9,8 @@ function Player(x, y) {
     this.height = 30;
     this.speed = 250;
 
-    this.element = null;
+	this.element = null;
+    }
 }
 
 // Créer et afficher le joueur dans la zone de jeu
