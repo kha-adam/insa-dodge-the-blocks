@@ -17,7 +17,7 @@ function spawnObstacle(){    //Il faudra l'appeler avec une fréquence dépendan
 
 
 function updateObstacles(){
-    for (let i=0; i<obstacles.length,i++){
+    for (let i=0; i<obstacles.length;i++){
 	if  (obstacles[i].y+1<gameArea.clientHeight-20) {
 	    obstacles[i].y=obstacles[i].y+distance;
 	}
