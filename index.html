@@ -3,53 +3,61 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Game</title>
+    <title>Dodge the Blocks</title>
     <link rel="stylesheet" type="text/css" href="css/style.css">
-    <script type=module src="./js/ui.js"></script>
-    <script type="module " src="./js/game.js"></script>
-    <script type="module " src="./js/leaderboard.js"></script>
-    <script type="module " src="./js/ui.js"></script>
-    <script type="module " src="./js/obstacles.js"></script>
-    <script type="module " src="./js/score.js"></script>
-    <script type="module " src="./js/main.js"></script>
+    <link rel="stylesheet" type="text/css" href="css/game.css">
 </head>
-<body>
+<body class="light-mode">
     <main>
+        <div id="start-menu" class="card">
+            <h1>Dodge the Blocks</h1>
+            <p class="subtitle">Utilisez les flèches du clavier pour esquiver les blocs !</p>
+            <input type="text" placeholder="Pseudo (3-20 caractères)" id="username" maxlength="20">
+            <p id="merr" class="error-msg"></p>
+            <div class="btn-group">
+                <button id="start" type="button">START</button>
+                <button id="options-btn" type="button">Options</button>
+            </div>
+        </div>
 
-    
-    <div id="start-menu">
-        <h1>Lemme</h1>
-        <input type="text" placeholder="Username" id="username">
-        <button id="start">START</button>
-        <button id="options">options</button>
-    </div>
+        <div id="options-menu" class="card hidden">
+            <h2>Options</h2>
+            <p>Joueur : <span id="options-player">Invité</span></p>
+            <p>Thème actuel : <span id="theme-label">Mode clair</span></p>
+            <div class="btn-group">
+                <button id="theme-light" type="button">Mode clair</button>
+                <button id="theme-dark" type="button">Mode sombre</button>
+            </div>
+            <button id="options-back" type="button">Retour au menu</button>
+        </div>
 
-    <div id="game-screen">
-        <h2>Score: <span id="score">0</span></h2>
-        <div id="game-area"></div>
-    </div>
+        <div id="game-screen" class="hidden">
+            <div class="hud">
+                <span id="hud-player"></span>
+                <span>Score : <strong id="score">0000</strong></span>
+            </div>
+            <div id="game-area"></div>
+        </div>
 
+        <div id="game-over" class="card hidden">
+            <h1>Game Over</h1>
+            <p>Joueur : <span id="final-player"></span></p>
+            <p>Score final : <span id="final-score"></span></p>
+            <div class="btn-group">
+                <button id="replay" type="button">Rejouer</button>
+                <button id="ret-menu" type="button">Menu</button>
+            </div>
+        </div>
 
-     <div id="options"> 
-        <p>Player: <span id="player"></span></p>
-        <p id="theme"></p>
-        <button id="theme-black">Mode clair</button>
-        <button id="theme-white">Mode sombre</button>
-    </div>
-
-
-    <div id="game-over">
-        <h1>Game Over</h1>
-        <p>Player: <span id="player"></span></p>
-        <p id="final-score"></p>
-        <button id="replay">Replay</button>
-        <button id="ret-menu">Menu</button>
-    </div>
-
-    <div id="leaderboard"></div>
-
-    <p id="merr"></p>
-
+        <div id="leaderboard" class="card"></div>
     </main>
+
+    <script src="js/player.js"></script>
+    <script src="js/score.js"></script>
+    <script src="js/obstacles.js"></script>
+    <script src="js/leaderboard.js"></script>
+    <script src="js/game.js"></script>
+    <script src="js/ui.js"></script>
+    <script src="js/main.js"></script>
 </body>
 </html>

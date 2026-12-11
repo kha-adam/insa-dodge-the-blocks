@@ -1,35 +1,66 @@
-import {gameArea, distance} from './game.js';
-
 const obstacles = [];
 
-function RandomPos(min,max){
-    return Math.floor(Math.random()*(max-min+1)+min);
+// Génère un entier aléatoire entre min et max
+function randomPos(min, max) {
+    return Math.floor(Math.random() * (max - min + 1) + min);
 }
 
-function spawnObstacle(){    //Il faudra l'appeler avec une fréquence dépendant du score dans la boucle principale
-    const new_obstacle = {
-	x: RandomPos(0,gameArea.clientWidth-30),
-	y: 0,
-	size : (30,30),
-	speed : 20};
-    obstacles.push(new_obstacle);
+// Crée un nouvel obstacle en haut de la zone de jeu
+function spawnObstacle(gameArea) {
+    const width = 30;
+    const height = 30;
+    const x = randomPos(0, gameArea.clientWidth - width);
+
+    const element = document.createElement("div");
+    element.classList.add("obstacle");
+    element.style.width = width + "px";
+    element.style.height = height + "px";
+    element.style.left = x + "px";
+    element.style.top = "0px";
+
+    gameArea.appendChild(element);
+
+    const newObstacle = {
+        x: x,
+        y: 0,
+        width: width,
+        height: height,
+        speed: 3 + Math.min(4, Math.floor(getScore() / 20)),
+        element: element
+    };
+
+    obstacles.push(newObstacle);
 }
 
+// Fait descendre les obstacles et supprime ceux qui sortent du cadre
+function updateObstacles(gameArea) {
+    for (let i = obstacles.length - 1; i >= 0; i--) {
+        const obs = obstacles[i];
+        obs.y += obs.speed;
 
-function updateObstacles(){
-    for (let i=0; i<obstacles.length;i++){
-	if  (obstacles[i].y+1<gameArea.clientHeight-20) {
-	    obstacles[i].y=obstacles[i].y+distance;
-	}
-	else {
-	    obstacles.splice(i,i);    //suppression element à la fin du cadre
-	}
+        if (obs.y > gameArea.clientHeight) {
+            obs.element.remove();
+            obstacles.splice(i, 1);
+        } else {
+            obs.element.style.top = obs.y + "px";
+        }
     }
-    render();
 }
 
-
-function checkCollisions(obstacle,player){
-    return(obstacle.x>player.x && obstacle.x<player.x+height && obstacle.y>play.y && obstacle.player.y+width);
+// Supprime tous les obstacles de l'écran et du tableau
+function clearObstacles() {
+    while (obstacles.length > 0) {
+        const obs = obstacles.pop();
+        obs.element.remove();
+    }
 }
 
+// Vérifie s'il y a collision entre un obstacle et le joueur
+function checkCollisions(obstacle, player) {
+    return (
+        player.x < obstacle.x + obstacle.width &&
+        player.x + player.width > obstacle.x &&
+        player.y < obstacle.y + obstacle.height &&
+        player.y + player.height > obstacle.y
+    );
+}

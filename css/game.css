@@ -1,0 +1,50 @@
+#game-screen {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.hud {
+  display: flex;
+  justify-content: space-between;
+  width: 400px;
+  padding: 10px 16px;
+  background-color: rgba(255, 255, 255, 0.92);
+  border-radius: 8px;
+  font-size: 1.1rem;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+}
+
+#game-area {
+  position: relative;
+  width: 400px;
+  height: 500px;
+  background-color: #f4f6f9;
+  border: 3px solid #333;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25);
+}
+
+.player {
+  position: absolute;
+  background-color: royalblue;
+  border-radius: 4px;
+}
+
+.obstacle {
+  position: absolute;
+  background-color: crimson;
+  border-radius: 4px;
+}
+
+body.dark-mode .hud {
+  background-color: rgba(30, 34, 42, 0.94);
+  color: #f0f0f0;
+}
+
+body.dark-mode #game-area {
+  background-color: #1c1f26;
+  border-color: #666;
+}

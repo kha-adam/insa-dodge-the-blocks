@@ -16,20 +16,118 @@ body {
   background-attachment: fixed;
   min-height: 100vh;
   font-family: sans-serif;
+  color: #222;
 }
 
 main {
   min-height: 100vh;
   width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  padding: 20px;
 }
 
-#start-menu {
-    display: flex;
-    gap: 20px;
-    justify-content: center;
-    margin-top: 40px;
-    flex-wrap: wrap;
+.card {
+  background-color: rgba(255, 255, 255, 0.92);
+  padding: 24px 32px;
+  border-radius: 10px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.2);
+  text-align: center;
+  width: 100%;
+  max-width: 400px;
 }
+
+h1, h2 {
+  margin-top: 0;
+}
+
+.subtitle {
+  font-size: 0.9rem;
+  color: #555;
+}
+
+input[type="text"] {
+  width: 100%;
+  padding: 10px 12px;
+  font-size: 1rem;
+  border: 1px solid #bbb;
+  border-radius: 6px;
+  margin-top: 8px;
+}
+
+.btn-group {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+  margin-top: 16px;
+  margin-bottom: 12px;
+}
+
+button {
+  padding: 10px 18px;
+  font-size: 1rem;
+  border: none;
+  border-radius: 6px;
+  background-color: #2c6bed;
+  color: white;
+  cursor: pointer;
+}
+
+button:hover {
+  background-color: #1f54c4;
+}
+
+.error-msg {
+  color: #c62828;
+  font-size: 0.9rem;
+  min-height: 1.2em;
+  margin: 8px 0 0 0;
+}
+
+#leaderboard table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 10px;
+}
+
+#leaderboard th, #leaderboard td {
+  padding: 6px 8px;
+  border-bottom: 1px solid #ddd;
+  text-align: left;
+}
+
+#leaderboard th:last-child, #leaderboard td:last-child {
+  text-align: right;
+}
+
+/* Mode sombre */
+body.dark-mode {
+  color: #f0f0f0;
+}
+
+body.dark-mode .card {
+  background-color: rgba(30, 34, 42, 0.94);
+  color: #f0f0f0;
+}
+
+body.dark-mode .subtitle {
+  color: #bbb;
+}
+
+body.dark-mode input[type="text"] {
+  background-color: #2b303b;
+  color: #f0f0f0;
+  border-color: #555;
+}
+
+body.dark-mode #leaderboard th,
+body.dark-mode #leaderboard td {
+  border-bottom-color: #444;
+}
+
 .hidden {
   display: none !important;
 }
