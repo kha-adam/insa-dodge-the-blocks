@@ -1,5 +1,5 @@
 const scoreSpan = document.getElementById("score");
-export let score = 0;
+let score = 0;
 let timer = null;
 
 function resetScore(){

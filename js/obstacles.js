@@ -22,7 +22,7 @@ function spawnObstacle(){    //Il faudra l'appeler avec une fréquence dépendan
 
 
 function updateObstacles(){
-    for (let i=0; i<obstacles.length,i++){
+    for (let i = 0; i < obstacles.length; i++) {
 	if  (obstacles[i].x+1<X-20) {
 	    obstacles[i].x=obstacles[i].x+1; // Descente de 1, à voir
 	}

@@ -72,3 +72,31 @@ function gameLoop() {
 
     frameId = requestAnimationFrame(gameLoop);
 }
+
+// Arrête la partie et remet les éléments à zéro
+function resetGame() {
+    // Arrête la boucle du jeu
+    if (frameId !== null) {
+        cancelAnimationFrame(frameId);
+        frameId = null;
+    }
+
+    // Efface les touches mémorisées
+    keys["ArrowLeft"] = false;
+    keys["ArrowRight"] = false;
+    keys["ArrowUp"] = false;
+    keys["ArrowDown"] = false;
+
+    // Arrête le chronomètre et remet le score à zéro
+    endTimer();
+    resetScore();
+    displayScore();
+
+    // Vide le tableau des obstacles
+    obstacles.length = 0;
+
+    // Replace le joueur
+    if (player !== null) {
+        player.reset(gameArea);
+    }
+}
